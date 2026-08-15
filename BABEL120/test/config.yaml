@@ -1,0 +1,85 @@
+
+
+base_lr: 0.1
+batch_size: 10
+
+device:
+- 0
+dist_type: Energy
+energy_alpha: 0.1
+energy_m_in: -20.0
+eval_interval: 5
+feeder: babel_local.feeder_babel120_openset.Feeder
+ignore_weights: []
+log_interval: 100
+loss_type: EnergySynOOD
+lr_decay_rate: 0.1
+lr_ratio: 0.001
+model: model.ActionOOD.Model
+model_args:
+  graph: graph.ntu_rgb_d_hierarchy.Graph
+  graph_args:
+    CoM: 1
+    labeling_mode: spatial
+  method: ours
+  num_class: 111
+  num_person: 2
+  num_point: 25
+model_saved_name: ''
+nesterov: true
+num_epoch: 100
+num_worker: 0
+optimizer: SGD
+phase: test
+print_log: true
+
+save_epoch: 0
+save_interval: 5
+save_score: true
+seed: 1
+show_topk:
+- 1
+- 5
+start_epoch: 0
+step:
+- 20
+- 40
+- 60
+synood_bank_size: 128
+synood_beta: 0.5
+synood_boundary_topk: 16
+synood_keep_ratio: 0.5
+synood_knn_k: 10
+synood_m_out: -5.0
+synood_mix_alpha: 1.0
+synood_norm_feat: true
+synood_per_sample: 1
+synood_sigma: 0.1
+synood_warmup: 0
+test_batch_size: 10
+test_feeder_args:
+  data_path: ./data/BABEL120/release/val_ntu_sk_120.npy
+  debug: false
+  mode: val_mix
+  normalization: false
+  random_choose: false
+  random_move: false
+  random_shift: false
+  split_npz: ./splits/babel120_countbalanced_split_comb1_seen110_unseen10_indices_remap.npz
+  use_mmap: true
+  window_size: 64
+train_feeder_args:
+  data_path: ./data/BABEL120/release/train_ntu_sk_120.npy
+  debug: false
+  mode: train_seen
+  normalization: false
+  random_choose: false
+  random_move: false
+  random_shift: false
+  split_npz: ./splits/babel120_countbalanced_split_comb1_seen110_unseen10_indices_remap.npz
+  use_mmap: true
+  window_size: 64
+warm_up_epoch: 5
+weight_decay: 0.0004
+weights: ./checkpoints/BABEL120/runs-100-461300.pt
+work_dir: ./work_dir/BABEL120/test
